@@ -639,6 +639,26 @@ box-shadow: var(--shadow-hover);
     box-sizing: border-box;
 }
 
+/* Videos are slides too. They keep their own shape and sit
+   centered, so the play controls stay on the video itself. */
+
+.carousel-track video {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    max-height: 100%;
+
+    align-self: center;
+
+    display: block;
+
+    object-fit: contain;
+
+    padding: 25px;
+    box-sizing: border-box;
+}
+
 
 /* =========================================
    CAROUSEL ARROWS
@@ -764,7 +784,8 @@ box-shadow: var(--shadow-hover);
         height: 400px;
     }
 
-    .carousel-track img {
+    .carousel-track img,
+    .carousel-track video {
         padding: 20px;
     }
 

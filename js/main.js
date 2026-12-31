@@ -87,8 +87,12 @@ document.addEventListener("DOMContentLoaded", function () {
         var track =
             carousel.querySelector(".carousel-track");
 
+        /* Slides can be images or videos */
+
         var images =
-            carousel.querySelectorAll(".carousel-track img");
+            carousel.querySelectorAll(
+                ".carousel-track img, .carousel-track video"
+            );
 
         var previousButton =
             carousel.querySelector(".carousel-prev");
@@ -243,6 +247,23 @@ document.addEventListener("DOMContentLoaded", function () {
                 "%)";
 
 
+            /* Pause any video that has slid out of view */
+
+            images.forEach(function (slide, slideIndex) {
+
+                if (
+                    slide.tagName === "VIDEO" &&
+                    slideIndex !== currentIndex &&
+                    !slide.paused
+                ) {
+
+                    slide.pause();
+
+                }
+
+            });
+
+
             /* Update dots */
 
             dots.forEach(function (dot, dotIndex) {
@@ -348,6 +369,15 @@ document.addEventListener("DOMContentLoaded", function () {
         carousel.addEventListener(
             "keydown",
             function (event) {
+
+                /* Let arrow keys scrub a focused video instead */
+
+                if (event.target.tagName === "VIDEO") {
+
+                    return;
+
+                }
+
 
                 if (event.key === "ArrowRight") {
 
